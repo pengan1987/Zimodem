@@ -17,6 +17,8 @@
 #include "lwip/netif.h"
 #include "lwip/pbuf.h"
 #include "lwip/ip.h"
+#include "lwip/sys.h"
+#include "lwip/tcpip.h"
 
 static ZSerial sserial;
 class ZSLIPMode: public ZMode

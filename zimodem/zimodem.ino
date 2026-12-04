@@ -21,14 +21,14 @@ const char compile_date[] = __DATE__ " " __TIME__;
 
 
 #define INCLUDE_IRCC true
-#define INCLUDE_SD_SHELL true  /* ESP32 only, requires SPI SD card interface */
-#define INCLUDE_CBMMODEM true  // ESP32 only, 1650, 1660, 1670, and Pulse Dialing support
+#define INCLUDE_SD_SHELL false  /* ESP32 only, requires SPI SD card interface */
+#define INCLUDE_CBMMODEM false  // ESP32 only, 1650, 1660, 1670, and Pulse Dialing support
 #define INCLUDE_PING true
 #define INCLUDE_SSH true   // ESP32 only, adds SSH client
-#define INCLUDE_HOSTCM true // requires sd shell
+#define INCLUDE_HOSTCM false // requires sd shell
 #define INCLUDE_FTP true
-#define INCLUDE_COMET64 true // requires sd shell
-#define INCLUDE_OTH_UPDATES true // comment out if you make incompatible firmware
+#define INCLUDE_COMET64 false // requires sd shell
+#define INCLUDE_OTH_UPDATES false // comment out if you make incompatible firmware
 #define INCLUDE_SLIP true
 #define INCLUDE_PPP true
 //#define SUPPORT_LED_PINS true // enable if you have the spare gpio pins and leds
@@ -78,7 +78,7 @@ const char compile_date[] = __DATE__ " " __TIME__;
 # define DEFAULT_WIFI_INACTIVE HIGH
 #endif
 
-#define DEFAULT_BAUD_RATE 1200
+#define DEFAULT_BAUD_RATE 115200
 #define DEFAULT_SERIAL_CONFIG SERIAL_8N1
 #define RX_BUFFER_SIZE 4096
 /*
@@ -87,7 +87,7 @@ const char compile_date[] = __DATE__ " " __TIME__;
  */
 
 #ifdef ZIMODEM_ESP32
-# define PIN_FACTORY_RESET GPIO_NUM_0
+//# define PIN_FACTORY_RESET GPIO_NUM_0
 # define DEFAULT_FCT FCT_DISABLED
 # if INCLUDE_CMDRX16                   /* Configuration for the Commander X16 I/O Card */
 #  undef INCLUDE_SD_SHELL
@@ -131,14 +131,16 @@ const char compile_date[] = __DATE__ " " __TIME__;
 #  define DEFAULT_PIN_RXD GPIO_NUM_15
 #  define DEFAULT_PIN_SD_CS GPIO_NUM_14
 # else                                    /* Configuration for standard ESP32 4 & 8MB boards */
-#  define DEFAULT_PIN_DCD GPIO_NUM_14
-#  define DEFAULT_PIN_CTS GPIO_NUM_13
-#  define DEFAULT_PIN_RTS GPIO_NUM_15 // unused?
-#  define DEFAULT_PIN_RI GPIO_NUM_32
-#  define DEFAULT_PIN_DSR GPIO_NUM_12
-#  define DEFAULT_PIN_SND GPIO_NUM_25
-#  define DEFAULT_PIN_OTH GPIO_NUM_4 // pulse pin
-#  define DEFAULT_PIN_DTR GPIO_NUM_27
+#  define DEFAULT_PIN_DCD D2
+#  define DEFAULT_PIN_CTS D8
+#  define DEFAULT_PIN_RTS D9 // unused?
+#  define DEFAULT_PIN_RI D3
+#  define DEFAULT_PIN_DSR D4
+#  define DEFAULT_PIN_SND -1
+#  define DEFAULT_PIN_OTH -1 // pulse pin
+#  define DEFAULT_PIN_DTR D5
+#  define DEFAULT_PIN_RXD D7
+#  define DEFAULT_PIN_TXD D6
 # endif
 # define debugPrintf DBSerial.printf
 # define SerialConfig uint32_t

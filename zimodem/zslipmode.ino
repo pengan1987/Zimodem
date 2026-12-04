@@ -166,6 +166,7 @@ void ZSLIPMode::injectPacketToNetwork(uint8_t *data, int len)
   if(wifi_netif == NULL || original_wifi_output == NULL)
     return;
 
+  LOCK_TCPIP_CORE();
   struct pbuf *p = pbuf_alloc(PBUF_IP, len, PBUF_RAM);
   if(p == NULL)
     return;
@@ -177,6 +178,7 @@ void ZSLIPMode::injectPacketToNetwork(uint8_t *data, int len)
 
   if(err != ERR_OK)
     pbuf_free(p);
+  UNLOCK_TCPIP_CORE();
 }
 
 
@@ -262,9 +264,11 @@ void ZSLIPMode::switchTo()
   debugPrintf("SLIP: Using WiFi Gateway: %s\n", ip4addr_ntoa(&gw));
   debugPrintf("SLIP: Using WiFi Netmask: %s\n", ip4addr_ntoa(&netmask));
 
+  LOCK_TCPIP_CORE();
   netif_add(&slip_netif, &ipaddr, &netmask, &gw, NULL, slip_netif_init, ip_input);
   netif_set_up(&slip_netif);
   netif_set_link_up(&slip_netif);
+  UNLOCK_TCPIP_CORE();
 
   currMode = &slipMode;
   debugPrintf("SLIP mode active\n\r");
