@@ -382,6 +382,7 @@ void ZPPPMode::injectPacketToNetwork(uint8_t *data, int len)
   if(wifi_netif == NULL || original_wifi_output == NULL)
     return;
 
+  LOCK_TCPIP_CORE();
   struct pbuf *p = pbuf_alloc(PBUF_IP, len, PBUF_RAM);
   if(p == NULL)
     return;
@@ -395,6 +396,7 @@ void ZPPPMode::injectPacketToNetwork(uint8_t *data, int len)
 
   if(err != ERR_OK)
     pbuf_free(p);
+  UNLOCK_TCPIP_CORE();
 }
 
 void ZPPPMode::switchBackToCommandMode()
@@ -485,9 +487,11 @@ void ZPPPMode::switchTo()
   debugPrintf("PPP: Using WiFi Gateway: %s\n", ip4addr_ntoa(&gw));
   debugPrintf("PPP: Using WiFi Netmask: %s\n", ip4addr_ntoa(&netmask));
 
+  LOCK_TCPIP_CORE();
   netif_add(&ppp_netif, &ipaddr, &netmask, &gw, NULL, ppp_netif_init, ip_input);
   netif_set_up(&ppp_netif);
   netif_set_link_up(&ppp_netif);
+  UNLOCK_TCPIP_CORE();
 
   currMode = &pppMode;
   debugPrintf("PPP mode active\n\r");
